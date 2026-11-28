@@ -1331,6 +1331,28 @@ you want a script's status, do not pipe it.
 
 ---
 
+### 100. The credit path was never rendered, because nobody has earned one yet
+
+Every monument carries `contributors: []`. The mechanism that puts a helper's name on the
+page — the thing the whole honesty offer rests on — had therefore **never been rendered**.
+If it were broken, the first person to improve a model would be thanked with a blank space.
+
+Tested by temporarily adding two contributors and reverting:
+
+| Case | Drawer | Credits table |
+|---|---|---|
+| name and URL | "Improved by **Test Contributor**." — linked | `<a href=… rel="noopener">Test Contributor</a>` |
+| name only | "Improved by No Link Person." — plain text | `No Link Person`, no link |
+
+Both paths work, the empty state still shows `—`, and the test data was reverted and
+rebuilt; the tree is clean and the site unchanged.
+
+**Worth doing because an untested path with a real person at the end of it is worse than an
+untested path.** The offer on the site says a contributor's name and link will appear — that
+promise is now known to be kept.
+
+---
+
 ## Traps worth knowing
 
 These cost real time last session. All are true.
