@@ -1308,6 +1308,29 @@ scraper's viewport, not a defect. Worth knowing before someone "fixes" it.
 
 ---
 
+### 99. The sweep's contrast step would have hidden its own failures
+
+The step I wrote on Friday ran each page with `|| true` on the per-page call. So a page
+that failed the check left the **job green** — the log would have shown it and nothing
+else would have. That is the same fault as the `pull_request`-only CI job and the empty
+`catch`, written into a workflow that exists specifically to catch it.
+
+It now collects a failure flag and exits non-zero at the end, with an `::error::`
+annotation that names the problem.
+
+**The Taj is no longer skipped.** It was excluded because a software-rendered sandbox takes
+minutes to boot it; on a runner it is fast, and it is one of the two pages never measured.
+The weekly job is the right place for it.
+
+Verified by running the step's own shell: with the real tool it reports `0 below AA` per
+page; with the per-page call replaced by `false` it exits **1** and prints the annotation.
+
+**And the old trap caught me again while testing:** `bash step.sh | tail -4; echo $?` printed
+`exit=0` — because the exit status is `tail`'s. The same mistake as §96, one day later. If
+you want a script's status, do not pipe it.
+
+---
+
 ## Traps worth knowing
 
 These cost real time last session. All are true.

@@ -80,16 +80,23 @@ jobs:
       # contrast: the check that found the top bar on bare sky. Slow here (each
       # page boots a WebGL scene), which is exactly why it belongs in the sweep
       # rather than on every push.
+      # `|| true` used to sit on the per-page call, so a page that failed the check
+      # left the job green — the exact fault this file keeps warning about. The step
+      # now collects the results and fails at the end if any page reported a failure.
+      # The Taj is included: on a runner it boots in a fraction of the time it takes
+      # in a software-rendered sandbox, and it is one of the two pages never measured.
       - name: Contrast, every page
         run: |
-          python3 tools/contrastcheck.py --only index.html credits.html
-          # the Taj is skipped: it takes minutes to load and the tool's own default
-          # leaves it out for the same reason
+          fail=0
+          python3 tools/contrastcheck.py --only index.html credits.html || fail=1
           for f in monuments/*.html; do
-            case "$f" in *taj-mahal*) echo "— $f (skipped, slow)"; continue;; esac
             echo "— $f"
-            python3 tools/contrastcheck.py --only "$f" || true
+            python3 tools/contrastcheck.py --only "$f" || fail=1
           done
+          if [ "$fail" -ne 0 ]; then
+            echo "::error::contrast: at least one page has text below WCAG AA — see the log above"
+          fi
+          exit $fail
 
       - name: Measure the built geometry
         run: |
