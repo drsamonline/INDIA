@@ -1353,6 +1353,28 @@ promise is now known to be kept.
 
 ---
 
+### 101. A broken module falls back properly, and the message was wrong
+
+The no-WebGL fallback (§82) was tested against one cause. The likelier cause is a **model
+change that throws** — a contributor's new geometry, a bad edit. Tested by making
+`hawa-mahal.js`'s `build()` throw, then rebuilding and loading the page:
+
+| | |
+|---|---|
+| error panel | shown, with the real message: "The 3D scene could not start: deliberate test failure" |
+| About drawer | opened itself, **1,859 characters** of history, the fidelity block and the report link |
+
+So the failure path holds for the failure that will actually happen.
+
+**And the copy was wrong.** The message ended "Try a modern browser with WebGL enabled,
+then reload" — advice that would not have helped anyone whose scene failed because a module
+threw. It now gives the actual error, suggests a reload, and mentions WebGL as the usual
+fix rather than the only one.
+
+Reverted the deliberate break, rebuilt, and confirmed Hawa Mahal boots again.
+
+---
+
 ## Traps worth knowing
 
 These cost real time last session. All are true.

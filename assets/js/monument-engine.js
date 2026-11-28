@@ -932,8 +932,12 @@ export function boot(mon) {
     console.error(err);
     document.documentElement.dataset.error = (err && err.message) || String(err);
     $('boot-error').classList.add('show');
-    $('boot-error-msg').textContent = 'The 3D scene could not start: ' + ((err && err.message) || 'unknown error') +
-      '. Try a modern browser with WebGL enabled, then reload.';
+    /* The old message assumed WebGL was the cause. A module that throws — the more
+       likely failure, since that is what a model change can do — got told to try a
+       different browser, which would not have helped. */
+    $('boot-error-msg').textContent = 'The 3D scene could not start: ' +
+      ((err && err.message) || 'unknown error') +
+      '. Reload to try again; if it keeps happening, a browser with WebGL enabled is the usual fix.';
     $('boot-retry').onclick = () => location.reload();
     bootStatus.textContent = 'Startup failed';
     /* The written history, the sources and the report link do not need WebGL, but
