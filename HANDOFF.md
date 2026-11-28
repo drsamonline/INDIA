@@ -1375,6 +1375,30 @@ Reverted the deliberate break, rebuilt, and confirmed Hawa Mahal boots again.
 
 ---
 
+### 102. The hidden tour card was still in the tab order
+
+The guided tour's card fades out with `opacity: 0` when a tour ends. **Opacity hides
+nothing from a keyboard or a screen reader**: all three of its buttons stayed focusable,
+and an assistive technology would still announce the last stop after the tour was over.
+
+Found by walking the tour: start it, step through 1/6 to 6/6, end it, then try to focus
+the card's buttons.
+
+| State | `visibility` | Buttons focusable |
+|---|---|---|
+| idle | hidden | **0 of 3** |
+| touring | visible | 3 of 3 |
+| after ending | hidden | **0 of 3** |
+
+`visibility: hidden` on the base rule and `visible` under `body.touring` does it, with no
+transition on `visibility` — the first attempt put the change on a 0.3 s delay and under
+software rendering the transition stalled, leaving the card focusable for seconds.
+
+**A second thing this pass confirmed:** rotating the viewport from 900x600 to 600x900
+resizes the canvas to match, with no overflow and no page errors.
+
+---
+
 ## Traps worth knowing
 
 These cost real time last session. All are true.

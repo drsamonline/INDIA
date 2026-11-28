@@ -204,9 +204,14 @@ body.about-open .about-card{transform:none}
 #tourcard{
   position:fixed;z-index:58;left:16px;bottom:16px;width:min(420px,calc(100vw - 32px));
   padding:15px 16px 13px;border-radius:14px;opacity:0;transform:translateY(18px);
-  pointer-events:none;transition:opacity .3s,transform .3s;
+  pointer-events:none;
+  /* opacity 0 alone leaves the card in the tab order and in the accessibility tree, so
+     after a tour ends a keyboard user could Tab into its buttons and a screen reader
+     would still announce the last stop. visibility:hidden removes both, delayed until
+     the fade finishes. */
+  visibility:hidden;transition:opacity .3s,transform .3s;
 }
-body.touring #tourcard{opacity:1;transform:none;pointer-events:auto}
+body.touring #tourcard{opacity:1;transform:none;pointer-events:auto;visibility:visible}
 .tour-kicker{display:flex;justify-content:space-between;align-items:center;font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:7px}
 .tour-kicker .deva{color:var(--accent-2);letter-spacing:.05em}
 .tour-title{font-family:var(--serif);font-size:20px;letter-spacing:.04em;margin:0 0 6px;color:#fff6e6}
