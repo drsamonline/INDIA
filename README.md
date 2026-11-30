@@ -173,3 +173,11 @@ Needs WebGL 2 and ES modules: current Chrome, Edge, Firefox and Safari, on deskt
 **Dr Sohil Momin** — [github.com/drsamonline](https://github.com/drsamonline)
 
 If you build something with these models, a link back to the [landing page](https://drsamonline.github.io/INDIA/) is always welcome.
+
+---
+
+## Support
+
+**Sponsor:** [GitHub Sponsors](https://github.com/sponsors/drsamonline) · [Ko-fi](https://ko-fi.com/matneo) · [PayPal](https://paypal.me/drsohilmomin?locale.x=en_GB&country.x=IN) · [books](https://www.amazon.com/stores/author/B08ZT331LY/allbooks) · UPI `drsohilboi@ybl` — free, offline, no account
+
+Nothing is gated behind it: no accounts, no tracking.
