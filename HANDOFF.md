@@ -4,6 +4,45 @@ Paste this whole file into a new session to continue.
 
 ---
 
+## State at 30 November 2026
+
+**Head `2de2aca`. `site` workflow green on every push. Pages deployed. Working tree
+clean. One branch (`main`), no releases, no open pull requests.**
+
+### Verified, and how
+
+| What | How | Result |
+|---|---|---|
+| Pages build and are current | three generators + `build_og` in CI, staleness check | 0 stale files |
+| Internal references | `linkcheck.py` | 26 pages, all resolve |
+| README accuracy | `linkcheck.py` reads it too | 53 paths named, all exist |
+| Page structure | `check_html.py` | 0 of 27 — ids, alt, lang, `color-scheme`, description length, `og:image` |
+| Data and copy | `audit_data.py --strict` | 0 errors, 0 warnings |
+| Materials | `tintcheck.py --ci` | 0 new tints |
+| Framing | `framecheck.py` | 0 home cameras short |
+| Accessibility contract | `check_a11y_all.py`, both viewports | **24 of 24 ok** at 390x844 and 380x430 |
+| Honesty surfaces | `check_drawer.py` | 24 of 24 carry a level and a report link |
+| Contrast | `contrastcheck.py` | index, credits and **22 of 24** monuments at 0 below AA |
+| Measurements | `measure.py` | all 24 against published figures, discrepancies reconciled |
+| The live site | fetched as a browser would | monument page, sitemap, 404 and share-card image all correct |
+
+### Open
+
+| Item | Whose | State |
+|---|---|---|
+| **Contrast on Meenakshi and the Taj** | a runner | Both exceed 300 s per call here. The weekly sweep now covers them and fails properly instead of hiding a failure |
+| **The weekly sweep has not run** | GitHub's scheduler, or a click | Scheduled for Mondays 03:00 UTC; it is 05:25 UTC on the first Monday and no run exists. `gh workflow run` returns 403 — the App token lacks `actions: write`. **Click "Run workflow" in the Actions tab once, or grant the permission** |
+| **The statue is not a portrait** | the owner | `docs/statue-mesh-options.md` sets out the options, prices, licences and the one route compatible with a public repo |
+| **Real-hardware frame times** | the owner | `?perf` on `/monuments/meenakshi-temple.html` and `/monuments/taj-mahal.html` |
+
+### What is not claimed
+
+Touch gestures, output through a real screen reader, and any browser other than
+Chromium have not been tested. Meenakshi and the Taj have no contrast measurement.
+Nothing here has been reviewed by a second person.
+
+---
+
 ## Read this first: the seven ways this work went wrong
 
 Every one of these happened in a single week, and every one produced a commit that
