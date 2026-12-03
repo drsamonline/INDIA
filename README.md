@@ -1,5 +1,11 @@
 # INDIA — monuments in code
 
+<!-- visual:start -->
+<p align="center">
+  <img src="assets/readme/card.svg" alt="INDIA — Twenty-four Indian monuments rebuilt as live 3D miniatures in the browser — every dome and lattice screen generated in code, no photographs, no downloaded meshes." width="100%">
+</p>
+<!-- visual:end -->
+
 <!-- shot:start -->
 
 ![Screenshot](docs/shot.png)
