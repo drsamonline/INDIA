@@ -1,0 +1,4 @@
+{
+  "$comment": "What is not a page. tools/templates/ holds the templates the site is built from: build.py substitutes __FIRSTWEBP__, __V__ and friends, so a template's links are only valid in the built output and are relative to it, not to tools/templates/.",
+  "ignore": ["tools/templates/"]
+}
